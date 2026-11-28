@@ -55,8 +55,7 @@ This repository contains a modern academic website built with professional devel
 │   ├── package.json              # Dependencies
 │   └── next.config.ts            # Next.js configuration
 ├── .github/workflows/            # GitHub Actions
-│   ├── deploy.yml                # Site deployment
-│   └── update-scholar-metrics.yml # Daily metrics update
+│   └── update-scholar-metrics.yml # Scholar update + site build (daily and on push)
 ├── index.html                    # Built site (GitHub Pages)
 ├── _next/                        # Built assets
 ├── CLAUDE.md                     # Development guide

@@ -72,10 +72,12 @@ The site includes automated Google Scholar metrics updates:
 
 ## Deployment
 
-- Site deploys to GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`)
-- Build artifacts are generated in `/next-site/out/` and deployed to the root directory
+- GitHub Pages serves the root of `master` directly (branch deploy, not an Actions artifact)
+- `.github/workflows/update-scholar-metrics.yml` is the only workflow that writes the built site:
+  it builds `/next-site/out/`, deletes the old root `_next/`, copies `out/` to the root, and commits
+- It runs daily (commits only when Scholar metrics changed) and on any push touching `next-site/`,
+  so editing source and pushing is enough; don't hand-commit build output
 - Static export configuration ensures compatibility with GitHub Pages
-- Automated daily metrics updates trigger redeployment
 
 ## Content Areas
 
