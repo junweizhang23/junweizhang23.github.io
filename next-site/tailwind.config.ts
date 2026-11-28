@@ -9,8 +9,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        bg: 'var(--bg)',
+        fg: 'var(--fg)',
+        muted: 'var(--muted)',
+        faint: 'var(--faint)',
+        line: 'var(--line)',
+        card: 'var(--card)',
+        accent: 'var(--accent)',
         apple: {
           bg: '#FFFFFF',
           'bg-secondary': '#F5F5F7',
@@ -36,7 +41,6 @@ export default {
       },
       fontFamily: {
         system: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Arial', 'sans-serif'],
-        cn: ['PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'sans-serif'],
       },
       fontSize: {
         'display': ['2.125rem', { lineHeight: '1.2', fontWeight: '700' }],   // 34px
@@ -65,6 +69,7 @@ export default {
         '22': '5.5rem',
       },
       maxWidth: {
+        'page': '860px',
         'content': '980px',
         'narrow': '680px',
         'site': '1200px',

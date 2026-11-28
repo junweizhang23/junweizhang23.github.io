@@ -1,174 +1,78 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import Script from "next/script";
-import "./globals.css";
+import type { Metadata, Viewport } from 'next';
+import Script from 'next/script';
+import './globals.css';
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const SITE = 'https://junweizhang23.github.io';
+const TITLE = 'Junwei Zhang · Multimodal AI for Smart Glasses at Meta';
+const DESCRIPTION =
+  'Junwei Zhang builds multimodal generative AI for smart glasses at Meta. ' +
+  'Ph.D., Stony Brook University. Associate Editor, IEEE T-CSVT. IEEE Senior Member.';
 
 export const metadata: Metadata = {
-  title: "Dr. Junwei Zhang - Meta Smart Glass Engineer | IEEE Associate Editor",
-  description: "Dr. Junwei Zhang - Meta Smart Glass GenAI Multi-Modal Systems Engineer, IEEE T-CSVT Associate Editor, IEEE Senior Member, TGO Elite Tech Leader. Pioneering smart glass technology, computer vision, and AI research with 155+ citations.",
-  authors: [{ name: "Dr. Junwei Zhang" }],
-  keywords: [
-    "Junwei Zhang", "Meta smart glass", "GenAI multi-modal", "IEEE T-CSVT", "Associate Editor", 
-    "computer vision", "smart glass technology", "multi-modal AI", "TGO", "鲲鹏会",
-    "academic research", "publications", "h-index", "citations", "AR VR", "computational geometry",
-    "parallel computing", "3D computer vision", "mesh parameterization", "optimal transport",
-    "YouTube AI content", "Bilibili", "DoorDash", "Microsoft Azure", "Uber", "Stony Brook"
-  ],
+  metadataBase: new URL(SITE),
+  title: TITLE,
+  description: DESCRIPTION,
+  authors: [{ name: 'Junwei Zhang' }],
+  alternates: { canonical: '/' },
   openGraph: {
-    title: "Dr. Junwei Zhang - Meta Smart Glass Engineer | IEEE Associate Editor",
-    description: "Meta Smart Glass GenAI Multi-Modal Systems Engineer, IEEE T-CSVT Associate Editor, IEEE Senior Member, TGO Elite Tech Leader",
-    url: "https://junweizhang23.github.io",
-    siteName: "Dr. Junwei Zhang - Academic & Professional Profile",
-    type: "website",
-    locale: "en_US",
+    title: TITLE,
+    description: DESCRIPTION,
+    url: SITE,
+    siteName: 'Junwei Zhang',
+    type: 'profile',
+    locale: 'en_US',
+    images: [{ url: '/junwei.jpg', width: 640, height: 640, alt: 'Junwei Zhang' }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Dr. Junwei Zhang - Meta Smart Glass Engineer | IEEE Associate Editor",
-    description: "Meta Smart Glass GenAI Engineer, IEEE T-CSVT Associate Editor, IEEE Senior Member",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  /* HIDDEN: Add your actual Google Site Verification code here
-  verification: {
-    google: "your-actual-verification-code",
-  },
-  */
+  twitter: { card: 'summary', title: TITLE, description: DESCRIPTION, images: ['/junwei.jpg'] },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0b0c' },
+  ],
+};
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Junwei Zhang',
+  url: SITE,
+  image: `${SITE}/junwei.jpg`,
+  jobTitle: 'Engineer, Multimodal Generative AI for Smart Glasses',
+  worksFor: { '@type': 'Organization', name: 'Meta' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Stony Brook University' },
+  memberOf: { '@type': 'Organization', name: 'IEEE' },
+  knowsAbout: [
+    'Multimodal AI', 'Smart glasses', 'Computer vision',
+    'Computational geometry', 'Optimal transport', 'Distributed systems',
+  ],
+  sameAs: [
+    'https://scholar.google.com/citations?user=FkAGB3MAAAAJ',
+    'https://www.linkedin.com/in/junweizhangcs/',
+    'https://github.com/junweizhang23',
+    'https://www.youtube.com/@junweizhang',
+  ],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
       <head>
-        {/* RSS Feed */}
-        <link 
-          rel="alternate" 
-          type="application/rss+xml" 
-          title="Dr. Junwei Zhang - RSS Feed" 
-          href="/feed.xml"
+        <link rel="alternate" type="application/rss+xml" title="Junwei Zhang" href="/feed.xml" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
         />
-        
-        {/* Academic Icons for Google Scholar */}
-        <link 
-          rel="stylesheet" 
-          href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css"
-        />
-        
-        {/* Google Analytics 4 - Replace G-XXXXXXXXXX with your GA4 Measurement ID */}
-        {/* Uncomment and configure when you have your GA4 ID
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-XXXXXXXXXX', {
-              page_path: window.location.pathname,
-            });
-          `}
-        </Script>
-        */}
-        
-        {/* Plausible Analytics - Privacy-friendly alternative */}
+      </head>
+      <body className="antialiased">
+        {children}
         <Script
           defer
           data-domain="junweizhang23.github.io"
           src="https://plausible.io/js/script.js"
           strategy="afterInteractive"
         />
-        
-        {/* Structured Data for SEO */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              "name": "Dr. Junwei Zhang",
-              "jobTitle": "Smart Glass GenAI Multi-Modal Systems Engineer",
-              "worksFor": {
-                "@type": "Organization",
-                "name": "Meta"
-              },
-              "alumniOf": [
-                {
-                  "@type": "CollegeOrUniversity", 
-                  "name": "Stony Brook University",
-                  "degree": "Ph.D."
-                }
-                /* HIDDEN: Stanford - uncomment when admission is confirmed
-                ,{
-                  "@type": "CollegeOrUniversity",
-                  "name": "Stanford University", 
-                  "degree": "Master of Science in Computer Science"
-                }
-                */
-              ],
-              "memberOf": [
-                {
-                  "@type": "Organization",
-                  "name": "IEEE",
-                  "position": "Associate Editor, Transactions on Circuits and Systems for Video Technology"
-                },
-                {
-                  "@type": "Organization", 
-                  "name": "TGO (鲲鹏会)",
-                  "position": "Elite Tech Leader"
-                }
-              ],
-              "url": "https://junweizhang23.github.io",
-              "sameAs": [
-                "https://scholar.google.com/citations?user=FkAGB3MAAAAJ&hl=en",
-                "https://www.linkedin.com/in/junweizhangcs/",
-                "https://www.youtube.com/@junweizhang",
-                "https://www.bilibili.com/video/BV1QfoGYgERZ/"
-              ],
-              "knowsAbout": [
-                "Smart Glass Technology",
-                "GenAI Multi-Modal Systems", 
-                "Computer Vision",
-                "Artificial Intelligence",
-                "Computational Geometry",
-                "Parallel Computing",
-                "3D Computer Vision",
-                "AR/VR Technology"
-              ],
-              "description": "Meta Smart Glass GenAI Multi-Modal Systems Engineer, IEEE T-CSVT Associate Editor, IEEE Senior Member, TGO Elite Tech Leader. Pioneering smart glass technology and AI research with 155+ citations."
-            })
-          }}
-        />
-      </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased font-system`}
-        suppressHydrationWarning
-      >
-        {children}
       </body>
     </html>
   );

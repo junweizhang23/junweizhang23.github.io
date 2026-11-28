@@ -9,8 +9,6 @@ const BASE_URL = 'https://junweizhang23.github.io';
 const staticPages = [
   { url: '/', priority: '1.0', changefreq: 'weekly' },
   { url: '/blog/', priority: '0.9', changefreq: 'weekly' },
-  { url: '/speaking/', priority: '0.8', changefreq: 'monthly' },
-  { url: '/media-kit/', priority: '0.7', changefreq: 'monthly' },
 ];
 
 // Get blog posts

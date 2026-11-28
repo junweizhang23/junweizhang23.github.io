@@ -1,93 +1,38 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for Claude Code when working in this repository.
 
-## Architecture
+## What this is
 
-This is an academic personal website for Dr. Junwei Zhang built with Next.js 15 and deployed to GitHub Pages. The project uses a modular component architecture for better maintainability and analysis:
+Junwei Zhang's personal site: one English-only page plus a small blog, built with Next.js 15
+(`output: 'export'`) and Tailwind, deployed to GitHub Pages by `.github/workflows/site.yml`.
 
-- `/next-site/` - Main Next.js application directory
-- `/next-site/src/app/` - Next.js App Router pages and components
-- `/next-site/src/app/page.tsx` - Main homepage (modular, ~40 lines)
-- `/next-site/src/app/layout.tsx` - Root layout with SEO metadata and structured data
-- `/next-site/src/app/components/` - Modular React components:
-  - `Header.tsx` - Navigation header with EN/中文 language toggle
-  - `Sidebar.tsx` - Google Scholar metrics and recent activity sidebar
-  - `Footer.tsx` - Site footer
-  - `/sections/` - Page content sections:
-    - `HeroSection.tsx` - About/intro section with badges
-    - `ResearchSection.tsx` - Research areas
-    - `LeadershipSection.tsx` - Academic leadership (IEEE, TGO)
-    - `ContentSection.tsx` - YouTube/Bilibili content
-    - `PublicationsSection.tsx` - Research publications  
-    - `ContactSection.tsx` - Contact information
-    - `CommentsSection.tsx` - Giscus discussion section
-- `/next-site/scripts/` - Utility scripts for automated updates
-
-## Hidden Content (Pending Confirmation)
-
-The following content is commented out and can be re-enabled when confirmed:
-- **Stanford CS Master Program**: All references are hidden with `{/* HIDDEN: Stanford ... */}` comments
-  - Search for "HIDDEN: Stanford" across all files to find and uncomment
-  - Affected files: HeroSection.tsx, LeadershipSection.tsx, Sidebar.tsx, Footer.tsx, ContactSection.tsx, layout.tsx, LanguageContext.tsx
-- **ORCID link**: Placeholder ID needs to be replaced with actual ORCID ID before enabling
-  - Located in ContactSection.tsx
-
-## Key Configuration
-
-- **Static Export**: Configured for GitHub Pages deployment with `output: 'export'` in `next.config.js`
-- **Tailwind CSS**: Used for styling with dark/light mode support
-- **TypeScript**: Full TypeScript setup with Next.js 15
-- **SEO Optimization**: Comprehensive metadata, structured data, and Open Graph tags in layout
-
-## Development Commands
-
-Run these commands from the `/next-site/` directory:
-
-```bash
-# Development server with Turbopack
-npm run dev
-
-# Production build
-npm run build
-
-# Linting
-npm run lint
-
-# Update Google Scholar metrics and build
-npm run update-and-build
-
-# Update Scholar metrics only
-npm run update-scholar
-```
-
-## Automated Scholar Metrics
-
-The site includes automated Google Scholar metrics updates:
-- `/next-site/scripts/update-scholar-metrics.js` - Script to fetch and update academic metrics
-- **IMPORTANT**: The script extracts "All" column values (not "Since 2021") from Google Scholar
-- Updates citations, h-index, i10-index in `scholar-metadata.json`
-- GitHub Actions workflow runs daily to keep metrics current
-- Metrics are stored in `/next-site/public/scholar-metadata.json` and copied to root
+- `next-site/src/app/content.ts` — all home page copy. Change text here, not in `page.tsx`.
+- `next-site/src/app/page.tsx` — server component; reads `public/scholar-metadata.json` at build time.
+- `next-site/src/app/globals.css` — color tokens (`--bg`, `--fg`, `--muted`, …) with a dark-mode variant;
+  Tailwind maps `bg`, `fg`, `muted`, `faint`, `line`, `card`, `accent` to them.
+- `next-site/scripts/update-scholar-metrics.js` — Scholar scraper (Puppeteer, HTTP fallback). It must
+  extract the "All" column, not "Since 20XX". Writes only `next-site/public/scholar-metadata.json`.
 
 ## Deployment
 
-- GitHub Pages serves the root of `master` directly (branch deploy, not an Actions artifact)
-- `.github/workflows/update-scholar-metrics.yml` is the only workflow that writes the built site:
-  it builds `/next-site/out/`, deletes the old root `_next/`, copies `out/` to the root, and commits
-- It runs daily (commits only when Scholar metrics changed) and on any push touching `next-site/`,
-  so editing source and pushing is enough; don't hand-commit build output
-- Static export configuration ensures compatibility with GitHub Pages
+- Pages source is **GitHub Actions**; never commit build output (`out/`, `_next/`, HTML) to the repo.
+- `site.yml` deploys on every push to `master` and daily at 06:00 UTC. The daily run scrapes Scholar
+  and commits the metadata JSON only when a number changed.
 
-## Content Areas
+## Writing style
 
-The main page (`page.tsx`) contains these sections:
-- Hero/About section with academic credentials
-- Research areas and focus
-- Leadership roles (IEEE Senior Member, IEEE T-CSVT Associate Editor, TGO membership)
-- Knowledge sharing (YouTube, Bilibili)
-- Publications list
-- Contact information
-- Academic discussions (Giscus)
+The audience is international and mostly English-speaking. Keep copy plain, specific, and native:
+no marketing words ("pioneering", "cutting-edge", "elite"), no Chinese text, no claims that aren't
+verifiable. Stanford CS master's: intentionally not shown until confirmed.
 
-When editing content, maintain the existing Tailwind CSS classes and responsive design patterns.
+## Commands (from `next-site/`)
+
+```bash
+npm run dev
+npm run build
+npm run update-scholar   # scrape Scholar locally
+```
+
+The repo lives on an exFAT drive: don't `npm install` there (1 MB clusters make node_modules huge,
+and macOS litters `._*` files). Build in a copy on an APFS disk instead.

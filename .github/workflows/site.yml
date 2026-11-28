@@ -1,0 +1,114 @@
+name: Build and deploy
+
+# Builds next-site/ and deploys it to GitHub Pages as an Actions artifact, so
+# no build output is ever committed. Requires Settings → Pages → Source:
+# "GitHub Actions".
+#
+#   - push to master: build and deploy
+#   - daily: scrape Google Scholar first; if a number changed, commit the new
+#     next-site/public/scholar-metadata.json, then build and deploy
+#
+# Pushes made with GITHUB_TOKEN don't trigger workflows, so the metrics commit
+# can't loop back into this job.
+
+on:
+  push:
+    branches: [master]
+  schedule:
+    - cron: '0 6 * * *'  # 06:00 UTC daily
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: next-site
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: 'next-site/package-lock.json'
+
+      - run: npm ci
+
+      - name: Install Puppeteer system libraries
+        if: github.event_name != 'push'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            ca-certificates fonts-liberation libayatana-appindicator3-1 \
+            libasound2t64 libatk-bridge2.0-0 libatk1.0-0 libc6 libcairo2 \
+            libcups2 libdbus-1-3 libexpat1 libfontconfig1 libgbm1 libgcc1 \
+            libglib2.0-0 libgtk-3-0 libnspr4 libnss3 libpango-1.0-0 \
+            libpangocairo-1.0-0 libstdc++6 libx11-6 libx11-xcb1 libxcb1 \
+            libxcomposite1 libxcursor1 libxdamage1 libxext6 libxfixes3 libxi6 \
+            libxrandr2 libxrender1 libxss1 libxtst6 lsb-release wget xdg-utils
+
+      - name: Scrape Google Scholar
+        if: github.event_name != 'push'
+        # Scholar often blocks CI runners; keep the last known numbers and deploy anyway.
+        continue-on-error: true
+        env:
+          CI: 'true'
+        run: node scripts/update-scholar-metrics.js
+
+      - name: Commit new metrics
+        if: github.event_name != 'push'
+        run: |
+          f=public/scholar-metadata.json
+          # Commit only when a number changed, not just the timestamp. An unreadable
+          # file counts as "unchanged" so a bad scrape is discarded, never committed.
+          if node -e '
+            try {
+              const { execSync } = require("child_process");
+              const before = JSON.parse(execSync("git show HEAD:next-site/public/scholar-metadata.json"));
+              const after = JSON.parse(require("fs").readFileSync("public/scholar-metadata.json"));
+              const keys = ["citations", "hIndex", "i10Index", "publications"];
+              const valid = keys.every((k) => Number.isInteger(after[k]) && after[k] > 0);
+              process.exit(valid && keys.some((k) => before[k] !== after[k]) ? 1 : 0);
+            } catch (e) { console.error(e.message); process.exit(0); }
+          '; then
+            echo "Scholar metrics unchanged."
+            git checkout -- "$f"
+            exit 0
+          fi
+          git config user.name "Google Scholar Bot"
+          git config user.email "action@github.com"
+          git add "$f"
+          git commit -m "chore: update Google Scholar metrics"
+          git pull --rebase origin master
+          git push origin HEAD:master
+
+      - run: npm run build
+
+      - name: Check the built site
+        run: node scripts/check-site.mjs
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: next-site/out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

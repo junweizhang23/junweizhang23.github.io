@@ -378,26 +378,16 @@ async function fetchScholarMetrics() {
 }
 
 /**
- * Updates the metadata JSON files with new metrics
- * Updates both public/scholar-metadata.json (for Next.js) and root scholar-metadata.json (for deployed site)
+ * Writes the new metrics to public/scholar-metadata.json, which the site reads at build time
  */
 async function updateMetricsFile(metrics) {
   try {
     const publicPath = path.join(__dirname, '../public/scholar-metadata.json');
-    const rootPath = path.join(__dirname, '../../scholar-metadata.json');
     
     const updatedMetrics = { ...metrics };
 
     await fs.writeFile(publicPath, JSON.stringify(updatedMetrics, null, 2), 'utf8');
     console.log('✅ Updated public metadata file:', publicPath);
-    
-    // Also update root-level copy
-    try {
-      await fs.writeFile(rootPath, JSON.stringify(updatedMetrics, null, 2), 'utf8');
-      console.log('✅ Updated root metadata file:', rootPath);
-    } catch (rootError) {
-      console.warn('⚠️ Could not update root metadata file:', rootError.message);
-    }
     
     console.log('📊 Metrics saved:', {
       citations: updatedMetrics.citations,
