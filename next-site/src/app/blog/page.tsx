@@ -1,91 +1,42 @@
 import { getSortedPostsData } from '@/lib/blog';
 import Link from 'next/link';
+import { SiteFooter, SiteHeader, formatDate } from '../site';
 
 export const metadata = {
-  title: 'Blog - Dr. Junwei Zhang',
-  description: 'Thoughts on smart glass technology, AI systems, and the intersection of academia and industry.',
+  title: 'Writing · Junwei Zhang',
+  description: 'Notes on smart glasses, AI systems, and moving between research and industry.',
+  alternates: { canonical: '/blog/' },
 };
 
 export default function BlogPage() {
   const posts = getSortedPostsData();
 
   return (
-    <div className="min-h-screen bg-bg">
-      {/* Header */}
-      <header className="sticky top-0 z-50 bg-[color-mix(in_srgb,var(--bg)_85%,transparent)] backdrop-blur-xl border-b border-apple-border">
-        <div className="max-w-content mx-auto px-6 h-12 flex items-center justify-between">
-          <Link href="/" className="text-sm font-semibold text-apple-text-primary hover:text-apple-blue transition-colors">
-            Junwei Zhang
-          </Link>
-          <nav className="flex items-center gap-6">
-            <Link href="/" className="text-xs text-apple-text-secondary hover:text-apple-text-primary transition-colors">
-              Home
-            </Link>
-            <Link href="/blog" className="text-xs text-apple-text-primary font-medium">
-              Blog
-            </Link>
-          </nav>
-        </div>
-      </header>
-
-      <main className="max-w-[680px] mx-auto px-6 py-16">
-        <h1 className="text-display font-bold text-apple-text-primary tracking-tight mb-3">
-          Blog
-        </h1>
-        <p className="text-body text-apple-text-secondary mb-12">
-          Thoughts on smart glass technology, AI systems, and the intersection of academia and industry.
+    <>
+      <SiteHeader />
+      <main className="mx-auto max-w-[680px] px-6 pb-20 pt-14 md:pt-20">
+        <h1 className="font-serif text-[40px] font-medium leading-tight text-fg md:text-[46px]">Writing</h1>
+        <p className="mt-3 text-[16.5px] leading-[1.7] text-muted">
+          Notes on smart glasses, AI systems, and moving between research and industry.
         </p>
 
-        {posts.length === 0 ? (
-          <p className="text-body text-apple-text-tertiary">No posts yet. Check back soon.</p>
-        ) : (
-          <div className="space-y-10">
-            {posts.map((post) => (
-              <article key={post.slug} className="group">
-                <Link href={`/blog/${post.slug}`} className="block">
-                  <time className="text-caption text-apple-text-tertiary uppercase tracking-wider">
-                    {new Date(post.date).toLocaleDateString('en-US', {
-                      year: 'numeric',
-                      month: 'long',
-                      day: 'numeric',
-                    })}
-                  </time>
-                  <h2 className="text-title2 font-semibold text-apple-text-primary mt-1 group-hover:text-apple-blue transition-colors">
-                    {post.title}
-                  </h2>
-                  <p className="text-body text-apple-text-secondary mt-2 leading-relaxed">
-                    {post.excerpt}
-                  </p>
-                  {post.tags.length > 0 && (
-                    <div className="flex gap-2 mt-3">
-                      {post.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-footnote text-apple-text-tertiary bg-apple-bg-secondary px-2 py-0.5 rounded-full"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                  <span className="inline-block text-caption text-apple-blue mt-3 group-hover:underline">
-                    Read more →
-                  </span>
-                </Link>
-              </article>
-            ))}
-          </div>
-        )}
+        <ul className="mt-12 divide-y divide-line border-t border-line">
+          {posts.map((post) => (
+            <li key={post.slug}>
+              <Link href={`/blog/${post.slug}/`} className="group block py-7">
+                <time className="text-[13px] text-faint">{formatDate(post.date)}</time>
+                <h2 className="mt-1 font-serif text-[23px] font-medium leading-snug text-fg group-hover:text-accent">
+                  {post.title}
+                </h2>
+                {post.excerpt && (
+                  <p className="mt-2 text-[15.5px] leading-[1.65] text-muted">{post.excerpt}</p>
+                )}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </main>
-
-      {/* Footer */}
-      <footer className="border-t border-apple-border py-8">
-        <div className="max-w-content mx-auto px-6 text-center text-footnote text-apple-text-tertiary">
-          <Link href="/" className="hover:text-apple-text-primary transition-colors">
-            ← Back to Home
-          </Link>
-        </div>
-      </footer>
-    </div>
+      <SiteFooter />
+    </>
   );
 }

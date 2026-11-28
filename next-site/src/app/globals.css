@@ -71,7 +71,7 @@ body {
 .prose-apple {
   color: var(--color-text-primary);
   font-size: 1.0625rem;
-  line-height: 1.7;
+  line-height: 1.75;
   max-width: none;
 }
 
@@ -85,10 +85,10 @@ body {
 }
 
 .prose-apple h2 {
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  margin-top: 2rem;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.625rem;
+  font-weight: 500;
+  margin-top: 2.5rem;
   margin-bottom: 0.75rem;
   color: var(--color-text-primary);
 }
@@ -108,7 +108,8 @@ body {
 
 .prose-apple a {
   color: var(--color-accent);
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   transition: color var(--transition-fast);
 }
 

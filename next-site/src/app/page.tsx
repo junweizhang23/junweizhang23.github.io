@@ -1,31 +1,9 @@
-import Link from 'next/link';
 import scholar from '../../public/scholar-metadata.json';
 import {
-  SCHOLAR_URL, EMAIL, links, channels, experience, currentFocus,
+  SCHOLAR_URL, EMAIL, links, experience, currentFocus,
   earlierResearch, service, publications,
 } from './content';
-
-const nav = [
-  { href: '#experience', label: 'Experience' },
-  { href: '#research', label: 'Research' },
-  { href: '#publications', label: 'Publications' },
-  { href: '#contact', label: 'Contact' },
-];
-
-function ExternalLink({ href, children, className = '' }: {
-  href: string; children: React.ReactNode; className?: string;
-}) {
-  const external = href.startsWith('http');
-  return (
-    <a
-      href={href}
-      className={className}
-      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-    >
-      {children}
-    </a>
-  );
-}
+import { ExternalLink, SiteFooter, SiteHeader } from './site';
 
 function Section({ id, title, children }: {
   id: string; title: string; children: React.ReactNode;
@@ -64,22 +42,7 @@ export default function Home() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-line bg-[color-mix(in_srgb,var(--bg)_85%,transparent)] backdrop-blur-md">
-        <nav className="mx-auto flex h-14 max-w-page items-center justify-between px-6">
-          <a href="#" className="font-serif text-[18px] font-medium text-fg">Junwei Zhang</a>
-          <div className="flex gap-1 text-[14px]">
-            {nav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="hidden rounded-md px-3 py-1.5 text-muted transition-colors hover:text-fg sm:block"
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main className="mx-auto max-w-page px-6">
         {/* Intro */}
@@ -215,17 +178,7 @@ export default function Home() {
         </Section>
       </main>
 
-      <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-page flex-col gap-3 px-6 py-8 text-[13.5px] text-faint sm:flex-row sm:justify-between">
-          <span>© {new Date().getFullYear()} Junwei Zhang</span>
-          <div className="flex gap-5">
-            {channels.map((c) => (
-              <ExternalLink key={c.label} href={c.href} className="hover:text-fg">{c.label}</ExternalLink>
-            ))}
-            <Link href="/blog/" className="hover:text-fg">Writing</Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

@@ -1,26 +1,21 @@
 ---
-title: "Building in Public: Why I Started This Blog"
+title: "Why I'm starting to write"
 date: "2026-02-26"
-excerpt: "A brief note on why I decided to start writing publicly about smart glass technology, AI systems, and the intersection of academia and industry."
-tags: ["meta", "personal"]
+excerpt: "Papers are rigorous but slow, and most of what I learn never fits into one. So I'm writing short notes here instead."
 ---
 
-For years, my public-facing work has lived in the pages of IEEE journals and conference proceedings. While I deeply value the rigor of peer review, I have come to realize that the most impactful ideas often start as informal conversations — the kind that happen in hallways after a talk, or in a Slack thread with a colleague.
+Most of my public work so far has been journal papers. Papers are good at being rigorous and bad at being timely, and most of what I learn day to day never fits into one.
 
-This blog is my attempt to bring those conversations into the open.
+So I'm going to write here instead: short, informal notes, published when they're useful rather than when they're perfect.
 
-## What to Expect
+## What I'll write about
 
-I plan to write about the topics that occupy my daily thinking:
+**Smart glasses and multimodal AI.** I work on generative AI for smart glasses at Meta. It's an unusual set of constraints: the system has to understand what you're looking at and respond quickly enough to be useful, on a device light enough to wear all day.
 
-**Smart Glass & Multi-Modal AI** — As an engineer at Meta working on the next generation of smart glass systems, I sit at the intersection of hardware constraints and AI ambition. I will share insights on the challenges and breakthroughs in building AI systems that must operate in the real world, on your face, in real time.
+**Research and production.** As an associate editor I read a lot of papers, and as an engineer I ship systems. The distance between the two is often bigger than either side expects. I want to write about that gap honestly.
 
-**Academic Life & Industry Practice** — As an IEEE Associate Editor and a practicing engineer, I have a unique vantage point on how academic research translates (or fails to translate) into production systems. I want to explore this gap honestly.
+**Building teams.** Good AI products take more than good models. I'll share what I've learned about how engineering teams actually get them out the door.
 
-**Engineering Leadership** — Building great systems requires more than great algorithms. I will write about the organizational and leadership challenges of shipping AI products at scale.
+## How often
 
-## Why Now?
-
-The field of AI is moving at an unprecedented pace. The gap between what is published in papers and what is deployed in products is shrinking rapidly. I believe that engineers and researchers who can articulate their thinking clearly — not just in formal publications, but in accessible, timely writing — will have an outsized impact on the direction of the field.
-
-This is my contribution to that conversation. Welcome aboard.
+Whenever I have something worth saying. If that sounds useful, you can follow along on [LinkedIn](https://www.linkedin.com/in/junweizhangcs/) or [X](https://x.com/JDI_LINK).
