@@ -64,9 +64,9 @@ export default function Home() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-line bg-[color-mix(in_srgb,var(--bg)_85%,transparent)] backdrop-blur-md">
         <nav className="mx-auto flex h-14 max-w-page items-center justify-between px-6">
-          <a href="#" className="font-semibold tracking-tight text-fg">Junwei Zhang</a>
+          <a href="#" className="font-serif text-[18px] font-medium text-fg">Junwei Zhang</a>
           <div className="flex gap-1 text-[14px]">
             {nav.map((item) => (
               <a
@@ -85,10 +85,10 @@ export default function Home() {
         {/* Intro */}
         <section id="about" className="flex flex-col-reverse gap-10 pb-14 pt-12 md:flex-row md:items-start md:justify-between md:pt-20">
           <div className="max-w-[600px]">
-            <h1 className="text-[40px] font-semibold leading-[1.1] tracking-[-0.025em] text-fg md:text-[44px]">
+            <h1 className="font-serif text-[44px] font-medium leading-[1.05] tracking-[-0.015em] text-fg md:text-[54px]">
               Junwei Zhang
             </h1>
-            <p className="mt-4 text-balance text-[20px] leading-snug text-fg">
+            <p className="mt-4 text-balance font-serif text-[23px] leading-snug text-fg">
               Engineer at Meta, building multimodal generative AI for smart glasses.
             </p>
             <div className="mt-6 space-y-4 text-[16.5px] leading-[1.7] text-muted">
@@ -143,7 +143,7 @@ export default function Home() {
             <div className="text-[12px] font-medium uppercase tracking-[0.08em] text-accent">
               Current focus
             </div>
-            <h3 className="mt-2 text-[19px] font-semibold tracking-tight text-fg">
+            <h3 className="mt-2 font-serif text-[22px] font-medium text-fg">
               {currentFocus.title}
             </h3>
             <p className="mt-2 text-[15.5px] leading-[1.65] text-muted">{currentFocus.body}</p>
@@ -175,7 +175,7 @@ export default function Home() {
           <div className="mb-9 flex flex-wrap items-baseline gap-x-8 gap-y-3">
             {stats.map((s) => (
               <div key={s.label}>
-                <span className="text-[26px] font-semibold tabular-nums tracking-tight text-fg">{s.value}</span>
+                <span className="font-serif text-[32px] font-medium tabular-nums text-fg">{s.value}</span>
                 <span className="ml-2 text-[14px] text-muted">{s.label}</span>
               </div>
             ))}

@@ -18,17 +18,17 @@ export default {
         accent: 'var(--accent)',
         apple: {
           bg: '#FFFFFF',
-          'bg-secondary': '#F5F5F7',
+          'bg-secondary': 'var(--card)',
           'bg-tertiary': '#FBFBFD',
           'bg-grouped': '#F2F2F7',
-          'text-primary': '#1D1D1F',
-          'text-secondary': '#6E6E73',
-          'text-tertiary': '#86868B',
+          'text-primary': 'var(--fg)',
+          'text-secondary': 'var(--muted)',
+          'text-tertiary': 'var(--faint)',
           accent: '#007AFF',
           'accent-hover': '#0066D6',
-          border: 'rgba(0, 0, 0, 0.08)',
+          border: 'var(--line)',
           'text-placeholder': '#AEAEB2',
-          blue: '#007AFF',
+          blue: 'var(--accent)',
         },
         amber: {
           50: '#FFFBEB',
@@ -40,6 +40,7 @@ export default {
         },
       },
       fontFamily: {
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
         system: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Arial', 'sans-serif'],
       },
       fontSize: {

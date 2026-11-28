@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from 'next';
+import { Newsreader } from 'next/font/google';
 import Script from 'next/script';
 import './globals.css';
+
+const serif = Newsreader({ subsets: ['latin'], variable: '--font-serif', display: 'swap' });
 
 const SITE = 'https://junweizhang23.github.io';
 const TITLE = 'Junwei Zhang · Multimodal AI for Smart Glasses at Meta';
@@ -28,8 +31,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0b0b0c' },
+    { media: '(prefers-color-scheme: light)', color: '#faf9f6' },
+    { media: '(prefers-color-scheme: dark)', color: '#131311' },
   ],
 };
 
@@ -57,7 +60,7 @@ const person = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={serif.variable}>
       <head>
         <link rel="alternate" type="application/rss+xml" title="Junwei Zhang" href="/feed.xml" />
         <script

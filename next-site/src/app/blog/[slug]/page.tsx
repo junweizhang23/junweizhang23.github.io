@@ -32,9 +32,9 @@ export default async function BlogPost({ params }: PageProps) {
   const post = await getPostData(slug);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-bg">
       {/* Header */}
-      <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-apple-border">
+      <header className="sticky top-0 z-50 bg-[color-mix(in_srgb,var(--bg)_85%,transparent)] backdrop-blur-xl border-b border-apple-border">
         <div className="max-w-content mx-auto px-6 h-12 flex items-center justify-between">
           <Link href="/" className="text-sm font-semibold text-apple-text-primary hover:text-apple-blue transition-colors">
             Junwei Zhang
